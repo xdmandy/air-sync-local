@@ -15,13 +15,14 @@
 
 # Getting Started for your local system
 
-## Installing Dependencies (for patched drivers) 
+## Installing Dependencies <br>
 > 💡 **ONLY NECESSARY IF BUILDING LOCALLY SKIP IF USING PRECONFIG IMG**
 
 <br>
 <br>
 
-- ```bash 
+- Dependencies for patch drivers
+  ```bash 
    # Dependencies 
     apt-get install build-essential
     apt-get install bc
@@ -44,7 +45,8 @@
   ```
   <button onclick="navigator.clipboard.writeText('sudo apt-get install dkms # For 8812au:\ngit clone -b v5.2.20 https://github.com/svpcom/rtl8812au.git\ncd rtl8812au/\n# For 8812eu:\ngit clone -b v5.15.0.1 https://github.com/svpcom/rtl8812eu.git\ncd rtl8812eu/\n# For both:\nsudo ./dkms-install.sh')"></button>
 
-- ```bash
+- Encryption Library used by wfb-ng
+  ```bash
   git clone https://github.com/jedisct1/libsodium --branch stable
   cd libsodium
   ./configure
@@ -53,7 +55,7 @@
   ```
   <button onclick="navigator.clipboard.writeText('git clone https://github.com/jedisct1/libsodium --branch stable\ncd libsodium\n./configure\nmake && make check\nsudo make install')"></button>
 
-- Install wfb from [this link](apt.wfb-ng.org):
+- Install wfb from either way:
   ```bash
   # Install wfb-ng release-25.01:
   curl -s https://apt.wfb-ng.org/public.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/wfb-ng.gpg
@@ -67,6 +69,7 @@
   sudo apt update
   sudo apt install wfb-ng
   ```
+<br>
 # Local Build Setup Instructions
 
 If you're building **WFB-NG locally** (not using a pre-flashed image), you will need to:
