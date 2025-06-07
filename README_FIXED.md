@@ -173,66 +173,77 @@ But if you have flashed SD cards with image then just run above commands in resp
 - **For Pi Zero 2W**: `pi@raspberry`
 - **For Radxa**: `rock@rock`
 
-## <h3>🔧 TROUBLESHOOT</h3>
+## 🔧 TROUBLESHOOT 
 
-### Refer to [THIS DOCUMENT](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?usp=sharing) for in depth trouble shooting
+#### Refer to [THIS DOCUMENT](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?usp=sharing) for in depth trouble shooting
 
 **MAIN Commands For troubleshooting** 
+<br>
 - these are inbuild commands to show link status
 ```bash 
 wfb-cli drone #for Drone
 wfb-cli gs #for ground station 
 ```
 
-<p>If you're getting a problem in setting the link, try the following settings:</p>
+*If you're getting a problem in setting the link, try the following settings:*
 
-<ol>
-  <li>Go to the WiFi configuration file located in <code>/etc/</code> by running:
-    <pre><code>sudo nano /etc/wifibroadcast.cfg</code></pre>
-    <button onclick="navigator.clipboard.writeText('sudo nano /etc/wifibroadcast.cfg')"></button>
-  </li>
+> Firstly follow above documentation for indepth analysis 
 
-  <li>In that file, set the following values on <strong>both</strong> the <strong>drone</strong> and <strong>GCS</strong> side:
-    <pre><code>stbc = 0
-ldpc = 0</code></pre>
-  </li>
+- Try these following commands and try to see what is causing error
+```bash
+sudo journalctl -xu wifibroadcast@drone/gs
+```
 
-  <li>Then run the wifibroadcast services again and check if the link appears.</li>
-</ol>
+Here’s your HTML block converted into clean, GitHub-flavored **Markdown format** with proper headings, code blocks, bullet points, bold text, and usage notes:
 
-<blockquote><strong>Note:</strong> If the link is established after doing this, the issue might be with your WiFi card. Some non-authentic AU cards often cause this problem.</blockquote>
+---
 
-<h1>USB Camera Pipeline</h1>
-<p>A generic GStreamer pipeline for USB cameras using hardware H.264 encoding </p>
+## USB Camera Pipeline
 
-<h2>Pipeline Code (for raspberry pi boards) </h2>
-<pre><code class="language-bash">gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,width=640,height=480,framerate=30/1" ! videoconvert ! v4l2h264enc ! "video/x-h264,level=(string)4" ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false</code></pre>
+A generic GStreamer pipeline for USB cameras using hardware H.264 encoding.
 
-<h3>Pipeline Code ( for nvidia boards)</h3>
-<pre><code class="language-bash">gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,framerate=30/1' ! videoconvert ! v4l2h264enc ! video/x-h264,level=(string)4 ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false</code></pre>
+---
 
-<h2>Usage Notes</h2>
-<ol>
-  <li>
-    <strong>Camera Resolution Check</strong>:<br>
-    Before running the pipeline, verify your camera's supported resolutions with:<br>
-    <pre><code class="language-bash">v4l2-ctl --all --device /dev/videoX</code></pre>
-    Replace <code>X</code> with your camera's device number (e.g., <code>video0</code>).
-  </li>
-  <li>
-    <strong>Hardware H.264 Encoding</strong>:<br>
-    This pipeline uses <code>v4l2h264enc</code> (Raspberry Pi's hardware encoder).
-  </li>
-  <li>
-    <strong>Performance Note</strong>:<br>
-    <ul>
-      <li>Currently uses <code>videoconvert</code> (CPU usage ~60%).</li>
-      <li><em>Potential Optimization</em>: Replacing <code>videoconvert</code> with <code>v4l2convert</code> may reduce CPU usage but may cause CAPS errors (needs testing).</li>
-    </ul>
-  </li>
-</ol>
-<ol>
-<ul>
-<li>While Pasting this into fpv-camera service add single quotes(') where ever there is bracket else the kernel will through error at opening brackets.</li>
-</ul>
-</ol>
+### 📸 Pipeline Code (for Raspberry Pi boards)
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,width=640,height=480,framerate=30/1" ! videoconvert ! v4l2h264enc ! "video/x-h264,level=(string)4" ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false
+```
+
+---
+
+### ⚡ Pipeline Code (for NVIDIA boards)
+
+```bash
+gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,framerate=30/1' ! videoconvert ! v4l2h264enc ! video/x-h264,level=(string)4 ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false
+```
+
+---
+
+## 📝 Usage Notes
+
+* **Camera Resolution Check**:
+  Before running the pipeline, verify your camera's supported resolutions:
+
+  ```bash
+  v4l2-ctl --all --device /dev/videoX
+  ```
+
+  Replace `X` with your camera's device number (e.g., `video0`).
+
+* **Hardware H.264 Encoding**:
+  This pipeline uses `v4l2h264enc`, which utilizes Raspberry Pi’s hardware encoder.
+
+* **Performance Note**:
+
+  * Currently uses `videoconvert` (CPU usage \~60%).
+  * *Potential Optimization*: Replace `videoconvert` with `v4l2convert` for lower CPU usage (may cause CAPS errors, test required).
+
+---
+
+> ⚠️ **Important**:
+> While pasting this into the `fpv-camera.service`, **add single quotes `' '` around any string that includes brackets** — otherwise the kernel will throw an error at opening brackets.
+
+---
+
+SEE YA BUBYE
