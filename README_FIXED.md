@@ -1,201 +1,195 @@
-# Building WFB-NG from source locally on your UBUNTU system
+# 🚀 Building WFB-NG from Source on Your **Ubuntu** System
+
 <br>
 
-## Created by Vasily aka SVPCOM and main project [wfb-ng](https://github.com/svpcom/wfb-ng)
+## 👨‍💻 Created by **Vasily** aka *SVPCOM* — [Main Project: wfb-ng](https://github.com/svpcom/wfb-ng)
+
 <br>
 
--  Link to [rpi-zero2w-image 25.01](https://github.com/svpcom/wfb-ng/releases/download/wfb-ng-25.01/wfb-ng_25.01-rpi3.img.gz)
-<br>
+* 📦 Prebuilt image for Raspberry Pi Zero 2 W: [rpi-zero2w-image 25.01](https://github.com/svpcom/wfb-ng/releases/download/wfb-ng-25.01/wfb-ng_25.01-rpi3.img.gz)
+* 💬 Join the [WFB-NG Community](https://t.me/wfb-ng) on Telegram for support and updates
 
-- Community [link/wfb-ng-support](https://t.me/wfb-ng)
-<br>
+  <br>
 
-
-> This Readme has all the commands and information in one place 
-
-## Getting Started for your local system
-<br>
-
-**Installing Dependencies**
-
-> 💡 **ONLY NECESSARY IF BUILDING LOCALLY SKIP IF USING PRECONFIG IMG**
-- Dependencies for patch drivers
-  ```bash 
-   # Dependencies 
-    apt-get install build-essential
-    apt-get install bc
-    apt-get install libelf-dev
-    apt-get install linux-headers-`uname -r`
-  
-  ``` 
-
-- Install patched RTL8812AU or RTL8812EU driver:
-  ```bash
-  sudo apt-get install dkms
-  # For 8812au:
-  git clone -b v5.2.20 https://github.com/svpcom/rtl8812au.git
-  cd rtl8812au/
-  # For 8812eu:
-  git clone -b v5.15.0.1 https://github.com/svpcom/rtl8812eu.git
-  cd rtl8812eu/
-  # For both:
-  sudo ./dkms-install.sh
-  ```
-  <button onclick="navigator.clipboard.writeText('sudo apt-get install dkms # For 8812au:\ngit clone -b v5.2.20 https://github.com/svpcom/rtl8812au.git\ncd rtl8812au/\n# For 8812eu:\ngit clone -b v5.15.0.1 https://github.com/svpcom/rtl8812eu.git\ncd rtl8812eu/\n# For both:\nsudo ./dkms-install.sh')"></button>
-
-- Encryption Library used by wfb-ng
-  ```bash
-  git clone https://github.com/jedisct1/libsodium --branch stable
-  cd libsodium
-  ./configure
-  make && make check
-  sudo make install
-  ```
-  <button onclick="navigator.clipboard.writeText('git clone https://github.com/jedisct1/libsodium --branch stable\ncd libsodium\n./configure\nmake && make check\nsudo make install')"></button>
-
-- Install wfb from either way:
-  ```bash
-  # Install wfb-ng release-25.01:
-  curl -s https://apt.wfb-ng.org/public.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/wfb-ng.gpg
-  echo "deb [signed-by=/usr/share/keyrings/wfb-ng.gpg] https://apt.wfb-ng.org/ $(lsb_release -cs) release-25.01" | sudo tee /etc/apt/sources.list.d/wfb-ng.list
-  sudo apt update
-  sudo apt install wfb-ng
-  
-  # Install wfb-ng from master branch:
-  curl -s https://apt.wfb-ng.org/public.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/wfb-ng.gpg
-  echo "deb [signed-by=/usr/share/keyrings/wfb-ng.gpg] https://apt.wfb-ng.org/ $(lsb_release -cs) master" | sudo tee /etc/apt/sources.list.d/wfb-ng.list
-  sudo apt update
-  sudo apt install wfb-ng
-  ```
-<br>
-
-# Local Build Setup Instructions
-
-If you're building **WFB-NG locally** (not using a pre-flashed image), you will need to:
-
-1. **Create necessary services**.
-2. **Manually edit certain configuration files**.
-3. Continue with the standard setup process (same as for flashed images).
-
-> 💡 **If you're using a pre-flashed image**, all services and configurations are already present. Skip ahead to the [Setup section](#editing-services-post-creation-or-flash).
+> 📚 **This README is your one-stop guide to building and setting up WFB-NG locally.**
 
 ---
 
-# Creating Services (For Local Builds Only)
+## ⚙️ Getting Started on Your Local Machine
 
-> YOU ONLY NEED TO DO THIS IS YOUR BUILDING WFB-NG LOCALLY INSTEAD OF USING PRECONFIGURE IMAGES 
+### ✅ Installing Dependencies
 
-You need to manually create and enable the following services:
+> 💡 **Skip this section if you're using the preconfigured image.** Only follow these steps if you're building locally.
 
-- `fpv-camera`: For video capture on the drone side. Path: `/etc/systemd/system/fpv-camera.service` (only in DRONE)
-- `fpv-video`: For video reception and display on the GCS side. Path: `/etc/systemd/system/fpv-camera.service` (only in GS)
+#### 📦 System Build Tools and Headers:
 
+```bash
+sudo apt-get install build-essential
+sudo apt-get install bc
+sudo apt-get install libelf-dev
+sudo apt-get install linux-headers-$(uname -r)
+```
 
-Also, create the following configuration files:
+#### 📡 Patched WiFi Driver (RTL8812AU or RTL8812EU)
 
-- `/etc/wifibroadcast.cfg`: Defines link and transmission parameters. Refer to the repository examples. Refer to the [wifibroadcast.cfg](https://github.com/xdmandy/WFB-NG-local/blob/main/drone-side-services/wifibroadcast.cfg) in this repo
-- `/etc/modprobe.d/wfb.conf`: Required module config to configure `tx-power` of wifi cards. Refer to the [Setup-HOWTO.md](https://github.com/xdmandy/WFB-NG-local/blob/main/Setup-HOWTO.md) in the repo.
+```bash
+sudo apt-get install dkms
 
+# For RTL8812AU:
+git clone -b v5.2.20 https://github.com/svpcom/rtl8812au.git
+cd rtl8812au/
+
+# OR for RTL8812EU:
+git clone -b v5.15.0.1 https://github.com/svpcom/rtl8812eu.git
+cd rtl8812eu/
+
+# Then install:
+sudo ./dkms-install.sh
+```
+
+#### 🔐 Install Encryption Library (libsodium)
+
+```bash
+git clone https://github.com/jedisct1/libsodium --branch stable
+cd libsodium
+./configure
+make && make check
+sudo make install
+```
 
 ---
 
-# Editing Services (Post Creation or Flash)
+## 🧪 Installing WFB-NG
 
-Once the above services are in place (or if you're using the flashed image):
+You can install **WFB-NG** using either the **release** or the **master** branch.
 
-### Update `fpv-camera` service as follows:
+#### 📦 Release 25.01:
+
+```bash
+curl -s https://apt.wfb-ng.org/public.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/wfb-ng.gpg
+echo "deb [signed-by=/usr/share/keyrings/wfb-ng.gpg] https://apt.wfb-ng.org/ $(lsb_release -cs) release-25.01" | sudo tee /etc/apt/sources.list.d/wfb-ng.list
+sudo apt update
+sudo apt install wfb-ng
+```
+
+#### 🛠️ Master Branch (Latest):
+
+```bash
+curl -s https://apt.wfb-ng.org/public.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/wfb-ng.gpg
+echo "deb [signed-by=/usr/share/keyrings/wfb-ng.gpg] https://apt.wfb-ng.org/ $(lsb_release -cs) master" | sudo tee /etc/apt/sources.list.d/wfb-ng.list
+sudo apt update
+sudo apt install wfb-ng
+```
+
+---
+
+## 🛠️ Local Build Setup Instructions
+
+If you're **not** using a pre-flashed image, follow these steps:
+
+1. Create required systemd services manually.
+2. Edit necessary configuration files.
+3. Continue with setup (same as image users after this step).
+
+> 🔔 **Pre-flashed image users can skip ahead to the [Service Editing Section](#editing-services-post-creation-or-flash).**
+
+---
+
+## 📡 Creating Required Services (Local Build Only)
+
+> ⚠️ Do this **only** if you're building WFB-NG from source (not using a pre-made image).
+
+### 🎥 `fpv-camera` service (Drone side only)
+
+Path: `/etc/systemd/system/fpv-camera.service`
+
+### 📺 `fpv-video` service (GCS side only)
+
+Path: `/etc/systemd/system/fpv-video.service`
+
+### 🧾 Other Important Files:
+
+* **Link Configuration File**:
+  `/etc/wifibroadcast.cfg`
+  Reference: [Example config](https://github.com/xdmandy/WFB-NG-local/blob/main/drone-side-services/wifibroadcast.cfg)
+
+* **Module Config File**:
+  `/etc/modprobe.d/wfb.conf`
+  Reference: [Setup-HOWTO.md](https://github.com/xdmandy/WFB-NG-local/blob/main/Setup-HOWTO.md)
+
+---
+
+## ✏️ Editing Services (Post Creation or Flash)
+
+Once the services are created or already exist on the preconfigured image:
+
+### 🔧 Modify `fpv-camera`:
 
 ```bash
 sudo nano /etc/systemd/system/fpv-camera.service
 ```
 
-- **Comment out** the test video pipeline section.
-- **Uncomment** the section using the **V4L2 kernel** pipeline.
-- Then **reboot** the device.
+* ✅ Comment out the test video section.
+* ✅ Uncomment the section using **V4L2**.
+* 🔁 Reboot the device:
+
+```bash
+sudo reboot
+```
 
 ---
 
-### *TO KNOW MORE ABOUT `wifibroadcast.cfg` file head to [MY PERSONALLY MADE DOCUMENT](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?tab=t.3xfzwcd4pwhj#bookmark=id.8seu4da2v4ol)
+## 📘 Learn More
+
+📄 **Detailed Explanation of `wifibroadcast.cfg`:**
+Read my personal documentation [here](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?tab=t.3xfzwcd4pwhj#bookmark=id.8seu4da2v4ol)
 
 ---
 
-# Copying and Pasting Keys for Drone Side
+## 🔐 Copying & Pasting Keys (Drone Side)
 
-Generate a key using the command below:
+### 🧬 Generate Encryption Key
+
 ```bash
 wfb_keygen
 ```
-<button onclick="navigator.clipboard.writeText('wfb_keygen')"></button>
 
-Run this command to copy from GCS (you should be on the same network as GCS):
-```bash
-scp pi@ip-of-gcs:/etc/drone.key /home/yourusername/path-to-folder
-```
-<button onclick="navigator.clipboard.writeText('scp pi@ip-of-gcs:/etc/drone.key /home/yourusername/path-to-folder')"></button>
+### 📥 Copy Key from GCS:
 
-To paste to the drone:
 ```bash
-scp /home/yourusername/path-to-file pi@ip-of-drone:/etc/
+scp pi@<ip-of-gcs>:/etc/drone.key /home/<your-username>/<folder>
 ```
-<button onclick="navigator.clipboard.writeText('scp /home/yourusername/path-to-file pi@ip-of-drone:/etc/')"></button>
+
+### 📤 Paste Key to Drone:
+
+```bash
+scp /home/<your-username>/<file> pi@<ip-of-drone>:/etc/
+```
 
 ---
 
-# Final Setup
-After installing wfb-ng and all other dependencies, you should have two files in `/etc/systemd/system/wifibroadcast.services.wants`:
-- `wifibroadcast@drone`
-- `wifibroadcast@gs`
+## ✅ Final Setup: Start Services
 
-These services need to be started for broadcasting. By below commands
+Make sure these files exist in `/etc/systemd/system/wifibroadcast.services.wants`:
 
-For the **drone side**, run:
+* `wifibroadcast@drone`
+* `wifibroadcast@gs`
+
+### 🚁 On the **Drone** side:
+
 ```bash
 sudo systemctl enable wifibroadcast@drone
 sudo systemctl enable fpv-camera
 sudo reboot
 ```
-<button onclick="navigator.clipboard.writeText('sudo systemctl enable wifibroadcast@drone\nsudo systemctl enable fpv-camera\nsudo reboot')"></button>
 
-For the **GCS side**, run:
+### 💻 On the **GCS** side:
+
 ```bash
 sudo systemctl enable wifibroadcast@gs
-sudo systemctl enable rtsp
 sudo systemctl enable fpv-video
-sudo systemctl enable osd # can skip this if osd is not required
 sudo reboot
 ```
-<button onclick="navigator.clipboard.writeText('sudo systemctl enable wifibroadcast@gs\nsudo systemctl enable rtsp\nsudo systemctl enable fpv-video\nsudo systemctl enable osd\nsudo reboot')"></button>
-
-You should get your output on GCS. These commands can be run on local ubuntu system as GCS as well, but services need to be set up properly.
-But if you have flashed SD cards with image then just run above commands in respective sides and it will configure itself and start broadcasting 
-
-### Default Image Passwords:
-- **For Pi Zero 2W**: `pi@raspberry`
-- **For Radxa**: `rock@rock`
-
-## 🔧 TROUBLESHOOT 
-
-#### Refer to [THIS DOCUMENT](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?usp=sharing) for in depth trouble shooting
-
-**MAIN Commands For troubleshooting** 
-<br>
-- these are inbuild commands to show link status
-```bash 
-wfb-cli drone #for Drone
-wfb-cli gs #for ground station 
-```
-
-*If you're getting a problem in setting the link, try the following settings:*
-
-> Firstly follow above documentation for indepth analysis 
-
-- Try these following commands and try to see what is causing error
-```bash
-sudo journalctl -xu wifibroadcast@drone/gs
-```
-
-Here’s your HTML block converted into clean, GitHub-flavored **Markdown format** with proper headings, code blocks, bullet points, bold text, and usage notes:
-
 ---
 
 ## USB Camera Pipeline
