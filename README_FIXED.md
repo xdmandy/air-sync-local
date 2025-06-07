@@ -185,6 +185,23 @@ sudo systemctl enable wifibroadcast@gs
 sudo systemctl enable fpv-video
 sudo reboot
 ```
+---
+
+## 🛠️ TROUBLESHOOT
+<br?
+- 🔍 MAIN Commands to Check Link State
+```bash
+wfb-cli drone    # Check link status on Drone  
+wfb-cli gs       # Check link status on Ground Station
+```
+- 📸 Refer to the example outputs here:
+![](./doc/drone.jpeg)
+![](./doc/gs.jpeg)
+
+
+
+
+
 
 ## USB Camera Pipeline
 
@@ -205,6 +222,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,width=640,height=480,fr
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,framerate=30/1' ! videoconvert ! v4l2h264enc ! video/x-h264,level=(string)4 ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false
 ```
+![](./doc/wfb.png)
 
 ---
 
