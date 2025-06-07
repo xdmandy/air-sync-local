@@ -1,17 +1,28 @@
 # Building WFB-NG from source locally on your UBUNTU system
+<br>
+---
 
 ## Created by Vasily aka SVPCOM and main project [wfb-ng](https://github.com/svpcom/wfb-ng)
+<br>
+---
 
 ### Link to [rpi-zero2w-image 25.01](https://github.com/svpcom/wfb-ng/releases/download/wfb-ng-25.01/wfb-ng_25.01-rpi3.img.gz)
+<br>
+---
 
 ### Community [link/wfb-ng-support](https://t.me/wfb-ng)
-
+<br>
 ---
+
+
 ## These are commands I searched and ran and got everything in one place 
 # Getting Started for your local system
 
 ## Installing Dependencies (for patched drivers) 
 > 💡 **ONLY NECESSARY IF BUILDING LOCALLY SKIP IF USING PRECONFIG IMG**
+
+<br>
+<br>
 
 - ```bash 
    # Dependencies 
