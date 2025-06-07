@@ -13,9 +13,11 @@
 
 > This Readme has all the commands and information in one place 
 
-# Getting Started for your local system <br>
+## Getting Started for your local system
+<br>
 
-## Installing Dependencies <br>
+**Installing Dependencies**
+
 > 💡 **ONLY NECESSARY IF BUILDING LOCALLY SKIP IF USING PRECONFIG IMG**
 - Dependencies for patch drivers
   ```bash 
