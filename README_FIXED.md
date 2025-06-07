@@ -2,12 +2,7 @@
 
 <br>
 
-## 👨‍💻 Created by **Vasily** aka *SVPCOM* — [Main Project: wfb-ng](https://github.com/svpcom/wfb-ng)
-
-<br>
-
 * 📦 Prebuilt image for Raspberry Pi Zero 2 W: [rpi-zero2w-image 25.01](https://github.com/svpcom/wfb-ng/releases/download/wfb-ng-25.01/wfb-ng_25.01-rpi3.img.gz)
-* 💬 Join the [WFB-NG Community](https://t.me/wfb-ng) on Telegram for support and updates
 
   <br>
 
@@ -240,4 +235,6 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,fr
 
 ---
 
-SEE YA BUBYE
+## 👨‍💻 Created by **Vasily** aka *SVPCOM* — [Main Project: wfb-ng](https://github.com/svpcom/wfb-ng)
+
+> SEE YA BUBYE 🚁
