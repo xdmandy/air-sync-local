@@ -124,9 +124,10 @@ Once the services are created or already exist on the preconfigured image:
 sudo nano /etc/systemd/system/fpv-camera.service
 ```
 
-* ✅ Comment out the test video section.
-* ✅ Uncomment the section using **V4L2**.
+* ✅ Comment out the test video section. (red)
+* ✅ Uncomment the section using **V4L2**. (green)
 * 🔁 Reboot the device:
+![img](./doc/camera_service.jpeg)
 
 ```bash
 sudo reboot
