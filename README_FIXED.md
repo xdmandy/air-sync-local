@@ -4,14 +4,15 @@
 ## Created by Vasily aka SVPCOM and main project [wfb-ng](https://github.com/svpcom/wfb-ng)
 <br>
 
-- ### Link to [rpi-zero2w-image 25.01](https://github.com/svpcom/wfb-ng/releases/download/wfb-ng-25.01/wfb-ng_25.01-rpi3.img.gz)
+-  Link to [rpi-zero2w-image 25.01](https://github.com/svpcom/wfb-ng/releases/download/wfb-ng-25.01/wfb-ng_25.01-rpi3.img.gz)
 <br>
 
-- ### Community [link/wfb-ng-support](https://t.me/wfb-ng)
+- Community [link/wfb-ng-support](https://t.me/wfb-ng)
 <br>
 
 
-## These are commands I searched and ran and got everything in one place 
+> This Readme has all the commands and information in one place 
+
 # Getting Started for your local system
 
 ## Installing Dependencies (for patched drivers) 
