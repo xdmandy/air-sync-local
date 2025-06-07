@@ -177,7 +177,8 @@ But if you have flashed SD cards with image then just run above commands in resp
 
 ### Refer to [THIS DOCUMENT](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?usp=sharing) for in depth trouble shooting
 
-### MAIN Commands For troubleshooting 
+**MAIN Commands For troubleshooting** 
+- these are inbuild commands to show link status
 ```bash 
 wfb-cli drone #for Drone
 wfb-cli gs #for ground station 
