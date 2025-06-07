@@ -189,11 +189,11 @@ sudo reboot
 ---
 
 ## 🛠️ TROUBLESHOOT
-<br?
+
 - 🔍 MAIN Commands to Check Link State
 ```bash
-wfb-cli drone    # Check link status on Drone  
-wfb-cli gs       # Check link status on Ground Station
+wfb-cli drone    
+wfb-cli gs        
 ```
 - 📸 Refer to the example outputs here:
 ![](./doc/drone.jpeg)
