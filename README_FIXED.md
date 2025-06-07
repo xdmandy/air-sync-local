@@ -173,9 +173,9 @@ But if you have flashed SD cards with image then just run above commands in resp
 - **For Pi Zero 2W**: `pi@raspberry`
 - **For Radxa**: `rock@rock`
 
-<h3>🔧 TROUBLESHOOT</h3>
+## <h3>🔧 TROUBLESHOOT</h3>
 
-# Refer to [THIS DOCUMENT](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?usp=sharing) for in depth trouble shooting
+### Refer to [THIS DOCUMENT](https://docs.google.com/document/d/1DDVXWFAcXWPuiAwciX0p9jeOeI02KPexm7AYCbD8o1M/edit?usp=sharing) for in depth trouble shooting
 
 ### MAIN Commands For troubleshooting 
 ```bash 
