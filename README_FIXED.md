@@ -10,9 +10,10 @@
 ## These are commands I searched and ran and got everything in one place 
 # Getting Started for your local system
 
-## Installing Dependencies
+## Installing Dependencies (for patched drivers) 
+> 💡 **ONLY NECESSARY IF BUILDING LOCALLY SKIP IF USING PRECONFIG IMG**
 
--   ```bash 
+- ```bash 
    # Dependencies 
     apt-get install build-essential
     apt-get install bc
