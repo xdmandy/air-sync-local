@@ -11,12 +11,13 @@
 # Getting Started for your local system
 
 ## Installing Dependencies
-  ```bash 
-  # Dependencies 
-  $  apt-get install build-essential
-  $ apt-get install bc
-  $ apt-get install libelf-dev
-  $ apt-get install linux-headers-`uname -r`
+
+-   ```bash 
+   # Dependencies 
+    apt-get install build-essential
+    apt-get install bc
+    apt-get install libelf-dev
+    apt-get install linux-headers-`uname -r`
   
   ``` 
 
