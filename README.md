@@ -1,4 +1,4 @@
-# 🚀 Building WFB-NG from Source on Your **Ubuntu** System
+# 🚀 Building WFB-NG from Source on Your **Linux** System
 
 <br>
 
