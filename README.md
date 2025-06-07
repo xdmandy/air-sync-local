@@ -199,9 +199,12 @@ wfb-cli gs
 ![](./doc/drone.jpeg)
 ![](./doc/gs.jpeg)
 
-
-
-
+- If wfb-cli says disconnected, your service has exited with some error, to see or check what's the error run these commands 
+```bash
+sudo journalctl -xu wifibroadcast@drone 
+sudo journalctl -xu wifibroadcast@gs
+```
+---
 
 
 ## USB Camera Pipeline
