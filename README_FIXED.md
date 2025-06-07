@@ -68,6 +68,7 @@
   sudo apt install wfb-ng
   ```
 <br>
+
 # Local Build Setup Instructions
 
 If you're building **WFB-NG locally** (not using a pre-flashed image), you will need to:
@@ -76,7 +77,7 @@ If you're building **WFB-NG locally** (not using a pre-flashed image), you will 
 2. **Manually edit certain configuration files**.
 3. Continue with the standard setup process (same as for flashed images).
 
-> 💡 **If you're using a pre-flashed image**, all services and configurations are already present. Skip ahead to the [Setup section](#editing-services).
+> 💡 **If you're using a pre-flashed image**, all services and configurations are already present. Skip ahead to the [Setup section](#editing-services-post-creation-or-flash).
 
 ---
 
