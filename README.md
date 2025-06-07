@@ -1,3 +1,14 @@
+## 📁 Repository Navigation
+
+- 📂 [drone-side-services](./drone-side-services/)
+- 📂 [gcs side services](./gcs%20side%20services/)
+
+- 📄 [Install-from-scratch.md](./Install-from-scratch.md)
+- 📄 [Setup-HOWTO.md](./Setup-HOWTO.md)
+- 📄 [WiFi-hardware.md](./WiFi-hardware.md)
+
+
+
 # Building WFB-NG from source locally on your UBUNTU system
 
 ## Created by Vasily aka SVPCOM and main project [wfb-ng](https://github.com/svpcom/wfb-ng)
