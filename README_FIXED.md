@@ -6,13 +6,13 @@
 
   <br>
 
-> 📚 **This README is your one-stop guide to building and setting up WFB-NG locally.**
+> **This README is your one-stop guide to building and setting up WFB-NG locally.**
 
 ---
 
 ## ⚙️ Getting Started on Your Local Machine
 
-### ✅ Installing Dependencies
+### Installing Dependencies
 
 > 💡 **Skip this section if you're using the preconfigured image.** Only follow these steps if you're building locally.
 
@@ -54,7 +54,7 @@ sudo make install
 
 ---
 
-## 🧪 Installing WFB-NG
+##  Installing WFB-NG
 
 You can install **WFB-NG** using either the **release** or the **master** branch.
 
@@ -90,7 +90,7 @@ If you're **not** using a pre-flashed image, follow these steps:
 
 ---
 
-## 📡 Creating Required Services (Local Build Only)
+##  Creating Required Services (Local Build Only)
 
 > ⚠️ Do this **only** if you're building WFB-NG from source (not using a pre-made image).
 
@@ -118,7 +118,7 @@ Path: `/etc/systemd/system/fpv-video.service`
 
 Once the services are created or already exist on the preconfigured image:
 
-### 🔧 Modify `fpv-camera`:
+###  Modify `fpv-camera`:
 
 ```bash
 sudo nano /etc/systemd/system/fpv-camera.service
@@ -143,7 +143,7 @@ Read my personal documentation [here](https://docs.google.com/document/d/1DDVXWF
 
 ## 🔐 Copying & Pasting Keys (Drone Side)
 
-### 🧬 Generate Encryption Key
+### Generate Encryption Key
 
 ```bash
 wfb_keygen
@@ -185,7 +185,6 @@ sudo systemctl enable wifibroadcast@gs
 sudo systemctl enable fpv-video
 sudo reboot
 ```
----
 
 ## USB Camera Pipeline
 
@@ -193,7 +192,7 @@ A generic GStreamer pipeline for USB cameras using hardware H.264 encoding.
 
 ---
 
-### 📸 Pipeline Code (for Raspberry Pi boards)
+### Pipeline Code (for Raspberry Pi boards)
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,width=640,height=480,framerate=30/1" ! videoconvert ! v4l2h264enc ! "video/x-h264,level=(string)4" ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false
@@ -201,7 +200,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,width=640,height=480,fr
 
 ---
 
-### ⚡ Pipeline Code (for NVIDIA boards)
+### Pipeline Code (for NVIDIA boards)
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,framerate=30/1' ! videoconvert ! v4l2h264enc ! video/x-h264,level=(string)4 ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false
