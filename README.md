@@ -273,9 +273,9 @@ This can be done:
 
 ### ⚠️ BEWARE:
 - Setting too high power can burn your card
-- Setting high values can lead to amplifier saturation and you will produce noise instead of real signa
+- Setting high values can lead to amplifier saturation and you will produce noise instead of real signal
 
-**MAIN ISSUE**
+**MAIN**
 
 - If you want to increase power till 20dBm then editing tx value in `/etc/wifibroadcast.cfg` will be fine 
 BUT
