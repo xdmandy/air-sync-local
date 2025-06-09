@@ -256,7 +256,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,fr
 
 ---
 
-## POWER LEVEL Discriptions
+## 🦸🔋POWER LEVEL DESCRIPTION
 <br>
 
 Setting wifi_txpower = -100 in  /etc/wifibroadcast.cfg for 8812au will set mininal power (set -3000 for max power)
@@ -271,7 +271,7 @@ This can be done:
 
 2. wifi_txpower in /etc/wifibroadcast.cfg  . Will set tx power for specific card (using iw utility).  Values are from 100 to 3000 (for 8812xx it will be conveted to internal card register by dividing 50).  By histrorical reasons 8812au need to specify negative values (for 8812eu - positive). Pros: per-card power setting. Cons: the same as pros
 
-### BEWARE:
+### ⚠️ BEWARE:
 - Setting too high power can burn your card
 - Setting high values can lead to amplifier saturation and you will produce noise instead of real signa
 
@@ -281,7 +281,7 @@ This can be done:
 BUT
 - If you want to override CRDA restrictions edit value in `/etc/modprobe.d/wfb.conf` specifically `options 88XXau_wfb rtw_tx_pwr_idx_override=1`, let x be your required power in dBm so value to put in rtw will be given by (x*100)/50
 
-> BEAWARE : THE VALUES YOU PUT IN `/etc/modprobe.d/wfb.conf` will directly go into registers and will not be restricted by kernel saftey regelations so you can easily toast your card up...
+> ⚠️ BEAWARE : THE VALUES YOU PUT IN `/etc/modprobe.d/wfb.conf` will directly go into registers and will not be restricted by kernel saftey regelations so you can easily toast your card up...
   
 
 ---
