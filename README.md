@@ -256,6 +256,36 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,fr
 
 ---
 
+## POWER LEVEL Discriptions
+<br>
+
+Setting wifi_txpower = -100 in  /etc/wifibroadcast.cfg for 8812au will set mininal power (set -3000 for max power)
+Settings in /etc/wifibroadacast.cfg will always override rtw_tx_pwr_idx_override=xxx in /etc/modprobe.d/wfb.conf
+
+Let's explain power behavior:
+
+By default (if no wfb-ng exists) wifi can control power dynamically. But wfb-ng doesn't use default wifi stack and need to fix power to some value.
+This can be done:
+
+1.  In /etc/modprobe.d/wfb.conf via rtw_tx_pwr_idx_override=xxx it will set internal power register to specified value. For 8812xx cards is it from 1 to 63. Actual output power depends from card. Pros: set tx power for all cards in the system. Cons: the same as pros
+
+2. wifi_txpower in /etc/wifibroadcast.cfg  . Will set tx power for specific card (using iw utility).  Values are from 100 to 3000 (for 8812xx it will be conveted to internal card register by dividing 50).  By histrorical reasons 8812au need to specify negative values (for 8812eu - positive). Pros: per-card power setting. Cons: the same as pros
+
+### BEWARE:
+- Setting too high power can burn your card
+- Setting high values can lead to amplifier saturation and you will produce noise instead of real signa
+
+**MAIN ISSUE**
+
+- If you want to increase power till 20dBm then editing tx value in `/etc/wifibroadcast.cfg` will be fine 
+BUT
+- If you want to override CRDA restrictions edit value in `/etc/modprobe.d/wfb.conf` specifically `options 88XXau_wfb rtw_tx_pwr_idx_override=1`, let x be your required power in dBm so value to put in rtw will be given by (x*100)/50
+
+> BEAWARE : THE VALUES YOU PUT IN `/etc/modprobe.d/wfb.conf` will directly go into registers and will not be restricted by kernel saftey regelations so you can easily toast your card up...
+  
+
+---
+
 ## 👨‍💻 Created by **Vasily** aka *SVPCOM* — [Main Project: wfb-ng](https://github.com/svpcom/wfb-ng)
 ![](./doc/logo-big.png)
 
