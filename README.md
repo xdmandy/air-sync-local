@@ -259,17 +259,17 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,fr
 ## 🦸🔋POWER LEVEL DESCRIPTION
 <br>
 
-Setting wifi_txpower = -100 in  /etc/wifibroadcast.cfg for 8812au will set mininal power (set -3000 for max power)
-Settings in /etc/wifibroadacast.cfg will always override rtw_tx_pwr_idx_override=xxx in /etc/modprobe.d/wfb.conf
+Setting `wifi_txpower = -100` in  `/etc/wifibroadcast.cfg` for 8812au will set mininal power (set -3000 for max power)
+Settings `in /etc/wifibroadacast.cfg` will **always override** `rtw_tx_pwr_idx_override=xxx` in `/etc/modprobe.d/wfb.conf`
 
 Let's explain power behavior:
 
 By default (if no wfb-ng exists) wifi can control power dynamically. But wfb-ng doesn't use default wifi stack and need to fix power to some value.
 This can be done:
 
-1.  In /etc/modprobe.d/wfb.conf via rtw_tx_pwr_idx_override=xxx it will set internal power register to specified value. For 8812xx cards is it from 1 to 63. Actual output power depends from card. Pros: set tx power for all cards in the system. Cons: the same as pros
+1.  In `/etc/modprobe.d/wfb.conf` via `rtw_tx_pwr_idx_override=xxx` it will set internal power register to specified value. For 8812xx cards is it from 1 to 63. Actual output power depends from card. Pros: set tx power for all cards in the system. Cons: the same as pros
 
-2. wifi_txpower in /etc/wifibroadcast.cfg  . Will set tx power for specific card (using iw utility).  Values are from 100 to 3000 (for 8812xx it will be conveted to internal card register by dividing 50).  By histrorical reasons 8812au need to specify negative values (for 8812eu - positive). Pros: per-card power setting. Cons: the same as pros
+2. `wifi_txpower` in `/etc/wifibroadcast.cfg`  . Will set tx power for specific card (using iw utility).  Values are from 100 to 3000 (for 8812xx it will be conveted to internal card register by dividing 50).  By histrorical reasons 8812au need to specify negative values (for 8812eu - positive). Pros: per-card power setting. Cons: the same as pros
 
 ### ⚠️ BEWARE:
 - Setting too high power can burn your card
