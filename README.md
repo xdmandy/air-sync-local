@@ -1,5 +1,7 @@
 # 🚀 Building WFB-NG from Source on Your **Linux** System
 
+![](./doc/logo-big.png)
+
 <br>
 
 * 📦 Prebuilt image for Raspberry Pi Zero 2 W: [rpi-zero2w-image 25.01](https://github.com/svpcom/wfb-ng/releases/download/wfb-ng-25.01/wfb-ng_25.01-rpi3.img.gz)
