@@ -289,7 +289,8 @@ BUT
 ---
 
 ## 👨‍💻 Created by **Vasily** aka *SVPCOM* — [Main Project: wfb-ng](https://github.com/svpcom/wfb-ng)
-![](./doc/logo-big(1).png)
+
+![](./doc/logoo.png)
 
 ## Success Stories
 ![](./doc/s1.jpeg)
