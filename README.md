@@ -31,16 +31,17 @@ sudo apt-get install linux-headers-$(uname -r)
 
 ```bash
 sudo apt-get install dkms
-
-# For RTL8812AU:
+```
+**For RTL8812AU:**
+```bash
 git clone -b v5.2.20 https://github.com/svpcom/rtl8812au.git
 cd rtl8812au/
-
-# OR for RTL8812EU:
+sudo ./dkms-install.sh
+```
+**OR for RTL8812EU:**
+```bash
 git clone -b v5.15.0.1 https://github.com/svpcom/rtl8812eu.git
 cd rtl8812eu/
-
-# Then install:
 sudo ./dkms-install.sh
 ```
 
