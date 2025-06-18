@@ -1,4 +1,4 @@
-# 🚀 Building WFB-NG from Source on Your **Linux** System
+# 🚀 Building AIR-SYNC from Source on Your **Linux** System
 
 ![](./doc/logo-big.png)
 
@@ -291,9 +291,9 @@ BUT
 # Theory
 WFB-ng puts the wifi cards into monitor mode. This mode allows to send and receive arbitrary packets without association and waiting for ACK packets.
 
-- WFB-ng design and protocol description
+- [WFB-ng design and protocol description](https://github.com/xdmandy/WFB-NG-local/blob/main/wfb-ng-std-draft.md)
 - [Analysis of Injection Capabilities and Media Access of IEEE 802.11 Hardware in Monitor Mode](https://github.com/svpcom/wfb-ng/blob/master/doc/Analysis%20of%20Injection%20Capabilities%20and%20Media%20Access%20of%20IEEE%20802.11%20Hardware%20in%20Monitor%20Mode.pdf)
-- (802.11 timings)[https://github.com/ewa/802.11-data]
+- [802.11 timings](https://github.com/ewa/802.11-data)
 
 **Sample usage chain:**
 ```bash
@@ -313,7 +313,7 @@ raspivid -n  -ex fixedfps -w 960 -h 540 -b 4000000 -fps 30 -vf -hf -t 0 -o - | \
 gst-launch-1.0 uvch264src device=/dev/video0 initial-bitrate=6000000 average-bitrate=6000000 iframe-period=1000 name=src auto-start=true \
                src.vidsrc ! queue ! video/x-h264,width=1920,height=1080,framerate=30/1 ! h264parse ! rtph264pay ! udpsink host=localhost port=5602
 ```
--To decode:
+- To decode:
 ```bash
 gst-launch-1.0 udpsrc port=5600 caps='application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264' \
                ! rtph264depay ! avdec_h264 ! clockoverlay valignment=bottom ! autovideosink fps-update-interval=1000 sync=false
