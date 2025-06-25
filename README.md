@@ -252,6 +252,18 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw,width=640,height=480,fr
   * Currently uses `videoconvert` (CPU usage \~60%).
   * *Potential Optimization*: Replace `videoconvert` with `v4l2convert` for lower CPU usage (may cause CAPS errors, test required).
 
+
+## IP CAMERA
+  
+ - For IP camera use below pipeline format to send video from your ip camera
+```bash
+gst-launch-1.0 rtspsrc protocols=tcp location=rtsp://user:password@192.168.1.123:554/Streaming/Channels/101 ! udpsink host=127.0.0.1 port=5602 sync=false
+```
+ - If you drone side shows traffic on `trunc` packets then we need to reduce size of the packet, add below string to above pipeline
+```bash
+rtph264pay aggregate-mode=zero-latency mtu=1300 config-interval=1
+```
+
 ---
 
 > ⚠️ **Important**:
