@@ -25,6 +25,7 @@ sudo apt-get install build-essential
 sudo apt-get install bc
 sudo apt-get install libelf-dev
 sudo apt-get install linux-headers-$(uname -r)
+sudo apt-get install git
 ```
 
 #### 📡 Patched WiFi Driver (RTL8812AU or RTL8812EU)
