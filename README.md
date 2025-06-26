@@ -57,6 +57,19 @@ make && make check
 sudo make install
 ```
 
+
+---
+
+### 🧾 Other Important Files:
+
+* **Link Configuration File**:
+  `/etc/wifibroadcast.cfg`
+  Reference: [Example config](https://github.com/xdmandy/WFB-NG-local/blob/main/drone-side-services/wifibroadcast.cfg)
+
+* **Module Config File**:
+  `/etc/modprobe.d/wfb.conf`
+  Reference: [Setup-HOWTO.md](https://github.com/xdmandy/WFB-NG-local/blob/main/Setup-HOWTO.md)
+
 ---
 
 ##  Installing WFB-NG
@@ -107,15 +120,6 @@ Path: `/etc/systemd/system/fpv-camera.service`
 
 Path: `/etc/systemd/system/fpv-video.service`
 
-### 🧾 Other Important Files:
-
-* **Link Configuration File**:
-  `/etc/wifibroadcast.cfg`
-  Reference: [Example config](https://github.com/xdmandy/WFB-NG-local/blob/main/drone-side-services/wifibroadcast.cfg)
-
-* **Module Config File**:
-  `/etc/modprobe.d/wfb.conf`
-  Reference: [Setup-HOWTO.md](https://github.com/xdmandy/WFB-NG-local/blob/main/Setup-HOWTO.md)
 
 ---
 
