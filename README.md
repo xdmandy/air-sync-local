@@ -227,7 +227,7 @@ A generic GStreamer pipeline for USB cameras using hardware H.264 encoding.
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,width=640,height=480,framerate=30/1" ! videoconvert ! v4l2h264enc ! "video/x-h264,level=(string)4" ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=127.0.0.1 port=5602 sync=false
 ```
-**Working Pipeline for IMX179 Waveshare Usb Cam**
+**Working Pipeline for IMX179 Waveshare Usb Cam (GENERIC)**
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video0 ! "video/x-raw,width=1280,height=720,framerate=15/1" ! v4l2convert ! v4l2h264enc ! "video/x-h264,level=(string)4" ! h264parse disable-passthrough=true ! rtph264pay config-interval=1 pt=96 mtu=1400 aggregate-mode=zero-latency ! udpsink host=192.168.1.1 port=5600 sync=false
