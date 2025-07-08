@@ -46,6 +46,12 @@ git clone -b v5.15.0.1 https://github.com/svpcom/rtl8812eu.git
 cd rtl8812eu/
 sudo ./dkms-install.sh
 ```
+###TO CHECK IF RIGHT DRIVERS ARE INSTALLED RUn 
+``` bash
+ethtool -i wlan0
+```
+and ensure that it show right driver: rtl88xxau_wfb or rtl8812eu
+---
 
 #### 🔐 Install Encryption Library (libsodium)
 
