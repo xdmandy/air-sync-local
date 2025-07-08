@@ -46,7 +46,7 @@ git clone -b v5.15.0.1 https://github.com/svpcom/rtl8812eu.git
 cd rtl8812eu/
 sudo ./dkms-install.sh
 ```
-### TO CHECK IF RIGHT DRIVERS ARE INSTALLED RUn 
+### TO CHECK IF RIGHT DRIVERS ARE INSTALLED RUN 
 ``` bash
 ethtool -i wlan0
 ```
