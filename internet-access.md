@@ -5,7 +5,7 @@ To start internet you have to unblock on board wifi (if your planning to use on 
 
 ## Following steps unblocks on-board wifi ➖
 
-Go to file present in `/etc/modprobe.d/blacklist-rtl88xxau` and uncommnet the line `blacklist brcmfmac` and
+Go to file present in `/etc/modprobe.d/blacklist-rtl88xxau` and commnet the line `blacklist brcmfmac` and
 ```bash
 sudo reboot
 ```
