@@ -219,6 +219,10 @@ wfb-cli gs
 ```bash
 sudo journalctl -xu wifibroadcast@drone 
 sudo journalctl -xu wifibroadcast@gs
+
+#To clear logs
+sudo journalctl --vacuum-size=1M
+sudo journalctl --vacuum-time=1s
 ```
 ---
 
