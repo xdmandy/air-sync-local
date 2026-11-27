@@ -352,9 +352,8 @@ gst-launch-1.0 uvch264src device=/dev/video0 initial-bitrate=6000000 average-bit
 gst-launch-1.0 udpsrc port=5600 caps='application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264' \
                ! rtph264depay ! avdec_h264 ! clockoverlay valignment=bottom ! autovideosink fps-update-interval=1000 sync=false
 ```
-## 👨‍💻 Created by **Vasily** aka *SVPCOM* — [Main Project: wfb-ng](https://github.com/svpcom/wfb-ng)
+# 👨‍💻 Forked and worked up upon main project wfb-ng by **Vasily** aka *SVPCOM* — [Main Project: wfb-ng](https://github.com/svpcom/wfb-ng)
 
-![](./doc/logoo.png)
 
 ## Success Stories
 ![](./doc/s1.jpeg)
